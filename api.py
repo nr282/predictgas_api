@@ -24,7 +24,7 @@ if __name__ == "__main__":
     content_type = "application/json"
     auth = ""
     payload = {
-        "start_date": "2009-01-01",
+        "start_date": "2020-01-01",
         "end_date": "2025-09-30",
         "current_date": "2025-09-30",
         "state": "Virginia"
