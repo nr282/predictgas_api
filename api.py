@@ -33,6 +33,7 @@ def get_gas_consumption_data():
     return df
 
 if __name__ == "__main__":
-    get_gas_consumption_data()
+    df = get_gas_consumption_data()
+    print(df)
 
 
