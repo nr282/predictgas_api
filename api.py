@@ -15,11 +15,9 @@ import pandas as pd
 import time
 from requests_futures.sessions import FuturesSession
 import logging
+from concurrent.futures import ProcessPoolExecutor
 
-
-
-if __name__ == "__main__":
-
+def get_gas_consumption_data():
     url = "https://predictgas-671385643237.us-east4.run.app"
     content_type = "application/json"
     auth = ""
@@ -29,12 +27,12 @@ if __name__ == "__main__":
         "current_date": "2025-09-30",
         "state": "Virginia"
     }
-
     headers = {"Content-Type": "application/json"}
+    response = requests.get(url, headers=headers, params=payload)
+    df = pd.DataFrame.from_dict(response.json())
+    return df
 
-    for i in range(5):
-        response = requests.get(url, headers=headers, params=payload)
-        df = pd.DataFrame.from_dict(response.json())
-        print(df.head())
+if __name__ == "__main__":
+    get_gas_consumption_data()
 
 
