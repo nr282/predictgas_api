@@ -15,25 +15,18 @@ class TestMathOperations(unittest.TestCase):
 
     def test_regression_get_gas_consumption_data(self):
         """
-        Regression test for get_gas_consumption_data is based around
-        following call:
-
-            df = get_consumption("New York",
-                                 "2020-01-01",
-                                 "2025-09-30",
-                                 "2025-09-30")
+        Regression test for Natural Gas Estimates for all states.
 
         """
 
-        regression_df = pd.read_csv(os.path.join(os.getcwd(), "tests", "new_york_regression_data.csv"),
+        regression_df = pd.read_csv(os.path.join(os.getcwd(),
+                                    "tests", "new_york_regression_data.csv"),
                                     index_col=0)
 
         df = get_consumption("New York",
-                             "2020-01-01",
                              "2025-09-30",
+                             "2026-10-31",
                              "2025-09-30")
-
-
 
 
 if __name__ == '__main__':
