@@ -2,11 +2,6 @@
 PredictGas is an application that provides state-by-state prediction/estimation
 of Natural Gas Consumption.
 
-The code provided here calls the PredictGas API in a parallel fashion. The function that
-does this parallelization is called "concurrent_request_execution".
-
-This allows for our clients to easily parallelize their usage of our API.
-
 """
 
 import requests
